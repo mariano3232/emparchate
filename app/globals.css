@@ -1,8 +1,57 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-Roman-BF6a4a7b13de507.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-Lt-BF6a4a7b139b112.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-Md-BF6a4a7b13d6e9b.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-Bd-BF6a4a7b12c89be.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-Blk-BF6a4a7b139ba77.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-It-BF6a4a7b13b082e.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Helvetica Neue LT Pro";
+  src: url("/fonts/helvetica-neue-lt-pro-font-family/HelveticaNeueLTPro-BdIt-BF6a4a7b13a3962.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F5F3ED;
+  --foreground: #322521;
 }
 
 @theme inline {
@@ -12,15 +61,12 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  font-family: "Helvetica Neue LT Pro", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Helvetica Neue LT Pro", sans-serif;
 }
