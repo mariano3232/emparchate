@@ -3,7 +3,6 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import Marquee from 'react-fast-marquee'
 import CartMenu from './CartMenu'
 import LoginMenu from './LoginMenu'
@@ -15,7 +14,6 @@ export default function Header() {
   const [loginOpen, setLoginOpen] = useState(false)
   const { units, cartOpen, openCart, closeCart } = useCart()
   const { testOpen, openTest } = useTest()
-  const pathname = usePathname()
 
   return (
     <header className="w-full pt-0">
@@ -47,7 +45,7 @@ export default function Header() {
             <Link
               href="/#reviews"
               onClick={(event) => {
-                if (pathname !== '/') return
+                if (window.location.pathname !== '/') return
                 event.preventDefault()
                 document.getElementById('reviews')?.scrollIntoView({ behavior: 'smooth' })
               }}
@@ -58,7 +56,7 @@ export default function Header() {
             <Link
               href="/#razones"
               onClick={(event) => {
-                if (pathname !== '/') return
+                if (window.location.pathname !== '/') return
                 event.preventDefault()
                 document.getElementById('razones')?.scrollIntoView({ behavior: 'smooth' })
               }}
