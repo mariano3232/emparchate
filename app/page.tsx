@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from "react";
-import { getProducts } from "./services";
+import { getProducts } from "./woocommerce";
 import type { Product } from "./types";
 import ProductCard from "./components/ProductCard";
 import { useTest } from "./components/TestProvider";
@@ -76,7 +76,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="text-[#30231F] tracking-[-7%]">
+    <main className="text-[#30231F] tracking-[-7%] flex flex-col gap-10">
       <section className="flex items-center aspect-2/1 mt-15 w-full bg-[url('/images/chinafinalhd.gif')] bg-cover bg-no-repeat">
       <div className="w-120 ml-30 flex flex-col gap-10 ">
         <h1 className="text-4xl leading-[0.95] font-normal tracking-tight md:text-[68px]">
@@ -154,7 +154,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-[1200px] mx-auto">
+      <section className="w-[1200px] mx-auto">
         <h2 className="text-5xl w-fit mx-auto tracking-tight font-normal my-10">¿Qué parche necesitás?</h2>
         <div className="flex justify-between">
           <img src="/images/parche1.png" alt="" className="h-[450px]"/>

@@ -2,7 +2,7 @@
 import { Plus, Star } from 'lucide-react'
 import { use, useEffect, useState } from 'react'
 import ProductCard from '../../components/ProductCard'
-import { getProduct, getProducts } from '../../services'
+import { getProduct, getProducts } from '../../woocommerce'
 import type { Product } from '../../types'
 import { formatPrice } from '../../utils'
 import { useCart } from '@/app/components/CartProvider'

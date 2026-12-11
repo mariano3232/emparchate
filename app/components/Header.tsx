@@ -52,7 +52,8 @@ export default function Header() {
             >
               REVIEWS
             </Link>
-
+            <Link href={'/stock'}>STOCK</Link>
+            <Link href="/faqs">FAQs</Link>
             <Link
               href="/#razones"
               onClick={(event) => {
@@ -63,8 +64,6 @@ export default function Header() {
             >
               ¿POR QUÉ USAR PARCHES?
             </Link>
-            <Link href={'/stock'}>STOCK</Link>
-            <Link href="/faqs">FAQs</Link>
             <button type="button" onClick={openTest} aria-expanded={testOpen} className="cursor-pointer">
               EMPARCHA TEST →
             </button>

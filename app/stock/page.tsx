@@ -1,6 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react'
-import { getProducts } from '../services'
+import { getProducts } from '../woocommerce'
 import type { Product } from '../types'
 import ProductCard from '../components/ProductCard'
 import FilterMenu from '../components/FilterMenu'

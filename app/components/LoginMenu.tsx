@@ -1,7 +1,8 @@
 'use client'
 
 import { FormEvent, useEffect, useState } from 'react'
-import { getSession, login, logout, registerAccount, type Session } from '../services'
+import { getSession, login, logout, type Session } from '../services'
+import { registerAccount } from '../woocommerce'
 
 export default function LoginMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [session, setSession] = useState<Session | null>(null)

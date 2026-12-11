@@ -1,38 +1,3 @@
-// import WooCommerceRestApi from "@woocommerce/woocommerce-rest-api";
-const WooCommerceRestApi = require("@woocommerce/woocommerce-rest-api").default;
-
-const api = new WooCommerceRestApi({
-  url: "https://farmacia-cosentino.com.ar",
-  consumerKey: "ck_f4a5586f1e6704e8f1bbc9a194eac2b7602d24b5",
-  consumerSecret: "cs_8cbbdd048ce473539ef8eedb5da190856e0955d5",
-  version: "wc/v3"
-});
-
-// List products
-export function getProducts() {
-  return api.get("products", {
-    per_page: 20,
-  })
-    .then((response: any) => {
-      console.log("Products:", response.data);
-      return response.data;
-    })
-    .catch((error: any) => {
-      console.error("Error fetching products:", error);
-      throw new Error("Error fetching products");
-    });
-}
-
-// Get a single product
-export function getProduct(id: string | number) {
-  return api.get(`products/${id}`)
-    .then((response: any) => response.data)
-    .catch((error: any) => {
-      console.error("Error fetching product:", error);
-      throw new Error("Error fetching product");
-    });
-}
-
 const SESSION_KEY = "emparchate-session"
 export const AUTH_EVENT = "emparchate-auth"
 
@@ -61,20 +26,6 @@ function storeSession(session: Session) {
 export function logout() {
   localStorage.removeItem(SESSION_KEY)
   window.dispatchEvent(new Event(AUTH_EVENT))
-}
-
-export function registerAccount(name: string, email: string, password: string) {
-  const username = email.split("@")[0].replace(/[^a-zA-Z0-9._-]/g, "") || "usuario"
-  return api.post("customers", {
-    email,
-    first_name: name,
-    username,
-    password,
-  }).then((response: { data: unknown }) => response.data)
-    .catch((error: { response?: { data?: { message?: string } } }) => {
-      const message = error?.response?.data?.message || "No se pudo crear la cuenta"
-      throw new Error(message.replace(/<[^>]+>/g, ""))
-    })
 }
 
 export function login(username: string, password: string) {

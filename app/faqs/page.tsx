@@ -27,7 +27,7 @@ const reasons = [
 ]
 
 export default function FaqsPage() {
-  const [open, setOpen] = useState<boolean[]>(() => faqs.map(() => true))
+  const [open, setOpen] = useState<boolean[]>(() => faqs.map(() => false))
   const [reason, setReason] = useState('')
 
   return (
@@ -45,7 +45,7 @@ export default function FaqsPage() {
                   onClick={() =>
                     setOpen((current) => current.map((value, i) => (i === index ? !value : value)))
                   }
-                  className="flex w-full items-start justify-between gap-8 pt-7 text-left"
+                  className="flex w-full items-start justify-between gap-8 pt-7 text-left cursor-pointer"
                 >
                   <span className="text-[30px] bold">
                     {faq.question}

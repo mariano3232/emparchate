@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { showToast } from 'nextjs-toast-notify'
-import { getProducts } from '../services'
+import { getProducts } from '../woocommerce'
 import type { Product } from '../types'
 import { useCart } from './CartProvider'
 import { useTest } from './TestProvider'
