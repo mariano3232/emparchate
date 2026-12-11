@@ -25,7 +25,9 @@ export default function Footer() {
             <Link href="/stock" className="leading-none">
               Stock
             </Link>
-            <p className="leading-none">FAQs</p>
+            <Link href="/faqs" className="leading-none">
+              FAQs
+            </Link>
             <p className="leading-none">Contacto</p>
           </nav>
           <nav className="flex flex-col gap-4">

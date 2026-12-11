@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import { getProducts } from "./services";
 import type { Product } from "./types";
-import { formatPrice } from "./utils";
 import ProductCard from "./components/ProductCard";
+import { useTest } from "./components/TestProvider";
 import Marquee from "react-fast-marquee";
+import Link from "next/link";
 
 const reasons = [
   {
@@ -66,6 +67,7 @@ const reasons = [
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([])
+  const { openTest } = useTest()
 
   useEffect(() => {
     getProducts().then((res: Product[]) => {
@@ -75,10 +77,19 @@ export default function Home() {
 
   return (
     <main className="text-[#30231F] tracking-[-7%]">
-      <section className="relative aspect-[5/2] mt-15 w-full bg-[url('/images/china.png')] bg-cover bg-no-repeat">
-        <h1 className="absolute top-1/2 left-6 max-w-[12ch] -translate-y-1/2 text-4xl leading-[0.95] font-normal tracking-tight sm:left-10 sm:text-5xl md:text-[68px]">
-          Soluciones que se pegan.
+      <section className="flex items-center aspect-2/1 mt-15 w-full bg-[url('/images/chinafinalhd.gif')] bg-cover bg-no-repeat">
+      <div className="w-120 ml-30 flex flex-col gap-10 ">
+        <h1 className="text-4xl leading-[0.95] font-normal tracking-tight md:text-[68px]">
+          Soluciones que <br/> se pegan.
         </h1>
+        <p className="text-xl">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Explicabo, pariatur. Nisi accusantium aliquam quasi consectetur recusandae mollitia.</p>
+        <div className="flex gap-5 text-xl">
+          <Link href={'/stock'} className="w-full">
+            <button className="border w-full bg-white p-3 rounded">Explora los parches</button>
+          </Link>
+          <button type="button" onClick={openTest} className="border w-full bg-white p-3 rounded cursor-pointer">Encontra tu parche</button>
+        </div>
+      </div>
       </section>
       
       
@@ -90,7 +101,6 @@ export default function Home() {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
-        
       </section>
 
       <section className="mx-10 mt-24 mb-16">
@@ -111,7 +121,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-10 mt-24 mb-16">
+      <section id="razones" className="mx-10 mt-24 mb-16 scroll-mt-8">
         <h2 className="text-5xl w-fit mx-auto tracking-tight font-normal my-10">20 razones para elegir usar parches</h2>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-5 lg:mx-30">
 
@@ -152,12 +162,12 @@ export default function Home() {
           <img src="/images/parche3.png" alt="" className="h-[450px]"/>
         </div>
         <div className="flex justify-between my-20">
-          <p className="text-2xl leading-[30px]">Con nuestro parche vas a saber<br/>que parche necesitas uwu :3</p>
-          <button className="bg-[#F5F3ED] border rounded text-xl pl-8 pr-4 py-1 cursor-pointer hover:scale-700 hover:translate-x-[-500px] hover:rotate-360 hover:bg-green transition duration-300">HACÉ EL TEST</button>
+          <p className="text-2xl leading-[30px]">Con nuestro test vas a saber<br/>que parche necesitas</p>
+          <button type="button" onClick={openTest} className="bg-[#F5F3ED] border rounded text-xl pl-8 pr-4 py-1 cursor-pointer">HACÉ EL TEST</button>
         </div>
       </section>
 
-      <section className="w-full bg-[#D2DFE5] h-[290px] pt-5">
+      <section id="reviews" className="w-full bg-[#D2DFE5] h-[290px] pt-5">
         <h2 className="text-5xl w-fit mx-auto tracking-tight">Reviews</h2>
         <Marquee className="mt-27">
           {
@@ -168,10 +178,8 @@ export default function Home() {
             </div>
             ))
           }
-          
         </Marquee>
       </section>
-
     </main>
   );
 }

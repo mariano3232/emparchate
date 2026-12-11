@@ -5,6 +5,7 @@ import ProductCard from '../../components/ProductCard'
 import { getProduct, getProducts } from '../../services'
 import type { Product } from '../../types'
 import { formatPrice } from '../../utils'
+import { useCart } from '@/app/components/CartProvider'
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, '').trim()
@@ -30,6 +31,19 @@ export default function ProductDetail({
   const [imageIndex, setImageIndex] = useState(0)
   const [pack, setPack] = useState<'x1' | 'x2' | 'x3'>('x1')
   const [openSection, setOpenSection] = useState(0)
+
+  const [adding, setAdding] = useState(false)
+  const { add } = useCart()
+
+  async function addToCart() {
+    if (adding || !product) return
+    setAdding(true)
+    try {
+      await add(product.id)
+    } finally {
+      setAdding(false)
+    }
+  }
 
   useEffect(() => {
     setStatus('loading')
@@ -186,7 +200,7 @@ export default function ProductDetail({
             ))}
           </div>
 
-          <button type="button" className="mt-8 flex h-20 w-full items-center justify-center bg-[#C6D66B]">
+          <button onClick={()=>addToCart()} type="button" className="mt-8 flex h-20 w-full items-center justify-center bg-[#C6D66B] cursor-pointer">
             <img src="/icons/Cart.png" alt="Agregar al carrito" className="h-10 w-10" />
           </button>
 

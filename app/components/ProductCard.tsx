@@ -1,8 +1,12 @@
+'use client'
+
 import { Plus } from 'lucide-react'
 import Link from 'next/link'
-import React from 'react'
+import { useState } from 'react'
 import type { Product } from '../types'
 import { formatPrice } from '../utils'
+import { useCart } from './CartProvider'
+import { showToast } from 'nextjs-toast-notify'
 
 type ProductCardProps = {
   product: Product
@@ -11,6 +15,36 @@ type ProductCardProps = {
 }
 
 export default function ProductCard({ product, badge, quantity }: ProductCardProps) {
+  const [adding, setAdding] = useState(false)
+  const { add, openCart } = useCart()
+
+  async function addToCart() {
+    if (adding) return
+    setAdding(true)
+    try {
+      await add(product.id)
+    } finally {
+      showToast.success( product?.name + " añadido al carrito", {
+        duration: 4000, // 4 seconds
+        position: "top-right",
+        transition: "bounceIn",
+        icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        sound: true,
+        progress: true
+      });
+      const toasts = document.querySelectorAll('.toast-nextjs')
+      const toast = toasts[toasts.length - 1]
+      if (toast instanceof HTMLElement) {
+        toast.style.cursor = 'pointer'
+        toast.addEventListener('click', (event) => {
+          if ((event.target as HTMLElement).closest('.close-toast')) return
+          openCart()
+        })
+      }
+      setAdding(false)
+    }
+  }
+
   return (
     <article className="relative">
       <div className="relative flex aspect-[2/3] items-center justify-center rounded-lg bg-[#D4E0E6] p-10">
@@ -19,7 +53,13 @@ export default function ProductCard({ product, badge, quantity }: ProductCardPro
             {badge}
           </span>
         ) : null}
-        <button type="button" aria-label="Agregar al carrito" className="absolute right-4 top-4 z-10">
+        <button
+          type="button"
+          aria-label="Agregar al carrito"
+          disabled={adding}
+          onClick={addToCart}
+          className="absolute right-4 top-4 z-20 disabled:opacity-50 hover:bg-[#C6D66B] transition cursor-pointer p-2 rounded-xl"
+        >
           <Plus size={28} strokeWidth={1.5} />
         </button>
         {product.images?.[0]?.src ? (
