@@ -5,17 +5,21 @@ import type { Product } from '../types'
 import ProductCard from '../components/ProductCard'
 import FilterMenu from '../components/FilterMenu'
 import CategoryMenu from '../components/CategoryMenu'
+import Loading from '../components/Loading'
 
 export default function Stock() {
 
 const [products, setProducts] = useState<Product[]>([])
+const [loading, setLoading] = useState(true)
 const [filtersOpen, setFiltersOpen] = useState(false)
 const [categoriesOpen, setCategoriesOpen] = useState(false)
 
 useEffect(() => {
-    getProducts().then((res: Product[]) => {
+    getProducts()
+      .then((res: Product[]) => {
         setProducts(res)
-    })
+      })
+      .finally(() => setLoading(false))
 }, [])
 
 return (
@@ -50,11 +54,13 @@ return (
         <CategoryMenu open={categoriesOpen} onClose={() => setCategoriesOpen(false)} />
         <FilterMenu open={filtersOpen} onClose={() => setFiltersOpen(false)} />
         
-        <div className="mx-10 mb-30 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-4">
+        {loading ? <Loading /> : (
+        <div className="mx-10 mb-30 grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-5">
         {products.map((product) => (
             <ProductCard key={product.id} product={product} />
         ))}
         </div>
+        )}
     </section>
     </>
   )

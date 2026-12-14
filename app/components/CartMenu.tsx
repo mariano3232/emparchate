@@ -1,14 +1,63 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { getSession } from '../services'
 import { formatPrice } from '../utils'
 import { useCart } from './CartProvider'
+
+const MP_SDK = 'https://sdk.mercadopago.com/js/v2'
+
+type WalletController = { unmount: () => void }
+
+type MercadoPagoCheckout = {
+  bricks: () => {
+    create: (
+      brick: 'wallet',
+      containerId: string,
+      settings: { initialization: { preferenceId: string } },
+    ) => Promise<WalletController>
+  }
+}
+
+function loadMercadoPago(publicKey: string) {
+  const ready = () => {
+    const MercadoPago = (window as Window & { MercadoPago?: new (key: string) => MercadoPagoCheckout }).MercadoPago
+    if (!MercadoPago) throw new Error('No se pudo cargar Mercado Pago')
+    return new MercadoPago(publicKey)
+  }
+
+  if ((window as Window & { MercadoPago?: unknown }).MercadoPago) return Promise.resolve(ready())
+
+  return new Promise<MercadoPagoCheckout>((resolve, reject) => {
+    const finish = () => {
+      try {
+        resolve(ready())
+      } catch (error) {
+        reject(error)
+      }
+    }
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${MP_SDK}"]`)
+    if (existing) {
+      existing.addEventListener('load', finish, { once: true })
+      existing.addEventListener('error', () => reject(new Error('No se pudo cargar Mercado Pago')), { once: true })
+      return
+    }
+    const script = document.createElement('script')
+    script.src = MP_SDK
+    script.async = true
+    script.onload = finish
+    script.onerror = () => reject(new Error('No se pudo cargar Mercado Pago'))
+    document.body.appendChild(script)
+  })
+}
 
 const FREE_SHIPPING = 41000
 const SHIPPING = 15000
 
 export default function CartMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { items, units, error, busy, changeQuantity } = useCart()
+  const [preferenceId, setPreferenceId] = useState('')
+  const [payError, setPayError] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -25,6 +74,72 @@ export default function CartMenu({ open, onClose }: { open: boolean; onClose: ()
   const total = subtotal + shipping + tax
   const remaining = Math.max(0, FREE_SHIPPING - subtotal)
   const progress = Math.min(100, (subtotal / FREE_SHIPPING) * 100)
+  const checkoutKey = items.map((item) => `${item.id}:${item.quantity}:${item.price}`).join('|')
+
+  useEffect(() => {
+    if (!open || items.length === 0) {
+      setPreferenceId('')
+      setPayError('')
+      return
+    }
+    const session = getSession()
+    if (!session) {
+      setPreferenceId('')
+      setPayError('Iniciá sesión para pagar.')
+      return
+    }
+
+    let cancelled = false
+    setPayError('')
+    setPreferenceId('')
+    fetch('/api/checkout', {
+      method: 'POST',
+      headers: { Authorization: `Basic ${session.auth}` },
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data?.error || 'No se pudo iniciar el pago')
+        if (!cancelled) setPreferenceId(data.id)
+      })
+      .catch((err) => {
+        if (!cancelled) setPayError(err instanceof Error ? err.message : 'No se pudo iniciar el pago')
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [open, checkoutKey, items.length])
+
+  useEffect(() => {
+    const publicKey = process.env.NEXT_PUBLIC_MP_PUBLIC_KEY
+    if (!preferenceId) return
+    if (!publicKey) {
+      setPayError('Falta NEXT_PUBLIC_MP_PUBLIC_KEY')
+      return
+    }
+
+    let cancelled = false
+    let controller: WalletController | undefined
+    loadMercadoPago(publicKey)
+      .then((mp) => {
+        if (cancelled) return
+        return mp.bricks().create('wallet', 'walletBrick_container', {
+          initialization: { preferenceId },
+        })
+      })
+      .then((brick) => {
+        if (cancelled) brick?.unmount()
+        else controller = brick
+      })
+      .catch((err) => {
+        if (!cancelled) setPayError(err instanceof Error ? err.message : 'No se pudo abrir Mercado Pago')
+      })
+
+    return () => {
+      cancelled = true
+      controller?.unmount()
+    }
+  }, [preferenceId])
 
   return (
     <div className={`fixed inset-0 z-50 ${open ? '' : 'pointer-events-none'}`}>
@@ -127,9 +242,14 @@ export default function CartMenu({ open, onClose }: { open: boolean; onClose: ()
         </div>
 
         <div className="px-5 pb-5">
-          <button type="button" className="flex h-14 w-full items-center justify-center rounded-md bg-[#C6D66B]">
-            <img src="/icons/buyBag.png" alt="Finalizar compra" className="h-9 w-9" />
-          </button>
+          {payError ? <p className="mb-2 text-sm">{payError}</p> : null}
+          {preferenceId && !payError ? (
+            <div id="walletBrick_container" />
+          ) : (
+            <button type="button" disabled className="flex h-14 w-full items-center justify-center rounded-md bg-[#C6D66B] disabled:opacity-60">
+              <img src="/icons/buyBag.png" alt="Finalizar compra" className="h-9 w-9" />
+            </button>
+          )}
         </div>
       </aside>
     </div>

@@ -4,8 +4,8 @@ import { use, useEffect, useState } from 'react'
 import ProductCard from '../../components/ProductCard'
 import { getProduct, getProducts } from '../../woocommerce'
 import type { Product } from '../../types'
-import { formatPrice } from '../../utils'
 import { useCart } from '@/app/components/CartProvider'
+import Loading from '../../components/Loading'
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, '').trim()
@@ -63,7 +63,7 @@ export default function ProductDetail({
   }, [id])
 
   if (status === 'loading') {
-    return <main className="mx-10 mt-16 mb-24 text-lg">Cargando...</main>
+    return <Loading/>
   }
 
   if (status === 'error' || !product) {

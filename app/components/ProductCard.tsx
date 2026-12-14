@@ -47,7 +47,7 @@ export default function ProductCard({ product, badge, quantity }: ProductCardPro
 
   return (
     <article className="relative">
-      <div className="relative flex aspect-[2/3] items-center justify-center rounded-lg bg-[#D4E0E6] p-10">
+      <div className="relative flex aspect-3/4 items-center justify-center rounded-lg bg-[#D4E0E6] p-10">
         {badge ? (
           <span className="absolute left-3 top-3 flex h-24 w-24 items-center justify-center rounded-full bg-[#C6D66B] px-3 text-center text-lg leading-tight">
             {badge}

@@ -76,7 +76,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main className="text-[#30231F] tracking-[-7%] flex flex-col gap-10">
+    <main className="text-[#30231F] tracking-[-7%] flex flex-col">
       <section className="flex items-center aspect-2/1 mt-15 w-full bg-[url('/images/chinafinalhd.gif')] bg-cover bg-no-repeat">
       <div className="w-120 ml-30 flex flex-col gap-10 ">
         <h1 className="text-4xl leading-[0.95] font-normal tracking-tight md:text-[68px]">
@@ -96,14 +96,14 @@ export default function Home() {
 
       <section className="mx-10 mt-30 ">
         <h2 className="text-4xl mb-15 w-fit tracking-tight font-normal">Best sellers</h2>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-5">
           {products.slice(0, 8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      <section className="mx-10 mt-24 mb-16">
+      <section className="px-10 py-20 mt-24 bg-[#ECE1E1]">
         <h2 className="text-5xl w-fit mx-auto tracking-tight font-normal lowercase">modo de uso</h2>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3 lg:mx-30">
           <div>
@@ -121,12 +121,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="razones" className="mx-10 mt-24 mb-16 scroll-mt-8">
+      <section id="razones" className="bg-[#D2DFE5] py-20 px-10 scroll-mt-8">
         <h2 className="text-5xl w-fit mx-auto tracking-tight font-normal my-10">20 razones para elegir usar parches</h2>
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-5 lg:mx-30">
 
           {reasons.map((card) => (
-            <div className="border rounded-xl p-5 tracking-[-7%]" key={card.number}>
+            <div className="border rounded-xl p-5 tracking-[-7%] bg-[#F5F3ED]" key={card.number}>
               <h3 className="text-3xl whitespace-pre-line">{card.title}</h3>
               <div className="w-full border-t-2 border-b-2 flex justify-end py-1">
                 <p>{card.number}</p>
