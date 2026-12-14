@@ -1,5 +1,6 @@
 import { MercadoPagoConfig, Preference } from 'mercadopago'
-import { accessToken, storeUrl } from '../../store'
+
+const COCART = 'https://farmacia-cosentino.com.ar/wp-json/cocart/v2'
 const FREE_SHIPPING = 41000
 const SHIPPING = 10
 
@@ -21,7 +22,7 @@ function quantityOf(item: CocartItem) {
 }
 
 export async function POST(request: Request) {
-  const token = accessToken()
+  const token = process.env.MP_ACCESS_TOKEN
   if (!token) {
     return Response.json({ error: 'Falta MP_ACCESS_TOKEN' }, { status: 500 })
   }
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Iniciá sesión para pagar.' }, { status: 401 })
   }
 
-  const cartRes = await fetch(`${storeUrl()}/wp-json/cocart/v2/cart`, {
+  const cartRes = await fetch(`${COCART}/cart`, {
     headers: { Accept: 'application/json', Authorization: authorization },
     cache: 'no-store',
   })

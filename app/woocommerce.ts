@@ -1,11 +1,14 @@
 'use server'
 
-import { woocommerceCredentials } from './store'
-
 const WooCommerceRestApi = require("@woocommerce/woocommerce-rest-api").default
 
 function api() {
-  const { url, consumerKey, consumerSecret } = woocommerceCredentials()
+  const url = process.env.WOOCOMMERCE_URL
+  const consumerKey = process.env.WOOCOMMERCE_CONSUMER_KEY
+  const consumerSecret = process.env.WOOCOMMERCE_CONSUMER_SECRET
+  if (!url || !consumerKey || !consumerSecret) {
+    throw new Error("Faltan WOOCOMMERCE_URL, WOOCOMMERCE_CONSUMER_KEY o WOOCOMMERCE_CONSUMER_SECRET en .env")
+  }
   return new WooCommerceRestApi({
     url,
     consumerKey,
