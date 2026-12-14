@@ -30,7 +30,7 @@ export function logout() {
 
 export function login(username: string, password: string) {
   const auth = btoa(unescape(encodeURIComponent(`${username}:${password}`)))
-  return fetch("https://farmacia-cosentino.com.ar/wp-json/cocart/v2/login", {
+  return fetch("/api/cocart/login", {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -51,8 +51,6 @@ export function login(username: string, password: string) {
   })
 }
 
-const COCART = "https://farmacia-cosentino.com.ar/wp-json/cocart/v2"
-
 function cocartHeaders(json = false) {
   const session = getSession()
   if (!session) return null
@@ -65,7 +63,7 @@ function cocartHeaders(json = false) {
 }
 
 function cocart(path: string, init: RequestInit) {
-  return fetch(`${COCART}${path}`, init).then(async (res) => {
+  return fetch(`/api/cocart${path}`, init).then(async (res) => {
     const data = await res.json().catch(() => ({}))
     if (!res.ok) throw new Error(data?.message || "No se pudo actualizar el carrito")
     return data
